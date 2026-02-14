@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обязательные и рекомендательные задачи для ООО с ОКВЭД 62.01</title>
+
+  <!-- Essential CDN Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: 'hsl(210, 75%, 95%)',
+              100: 'hsl(210, 75%, 85%)',
+              200: 'hsl(210, 75%, 75%)',
+              300: 'hsl(210, 75%, 65%)',
+              400: 'hsl(210, 75%, 55%)',
+              500: 'hsl(210, 75%, 40%)',
+              600: 'hsl(210, 75%, 35%)',
+              700: 'hsl(210, 75%, 25%)',
+              800: 'hsl(210, 75%, 15%)',
+              900: 'hsl(210, 75%, 10%)'
+            },
+            accent: {
+              50: 'hsl(240, 65%, 95%)',
+              100: 'hsl(240, 65%, 85%)',
+              200: 'hsl(240, 65%, 75%)',
+              300: 'hsl(240, 65%, 65%)',
+              400: 'hsl(240, 65%, 60%)',
+              500: 'hsl(240, 65%, 55%)',
+              600: 'hsl(240, 65%, 50%)',
+              700: 'hsl(240, 65%, 40%)',
+              800: 'hsl(240, 65%, 30%)',
+              900: 'hsl(240, 65%, 20%)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+
+  <!-- Preline UI Components -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/preline@2.0.3/dist/preline.js"></script>
+
+  <!-- Micro-interactions & Custom Styles -->
+  <style>
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    .btn-interactive {
+      transition: all 0.2s ease-out;
+    }
+    
+    .btn-interactive:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .btn-interactive:active {
+      transform: scale(0.95);
+    }
+
+    .card-interactive {
+      transition: all 0.3s ease-out;
+      border: 1px solid transparent;
+      --border-lightness: 40%;
+    }
+
+    .dark .card-interactive {
+      --border-lightness: 60%;
+    }
+
+    .card-interactive:hover {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      filter: brightness(0.98);
+    }
+    
+    /* Primary colored cards */
+    .card-interactive[class*="primary"]:hover,
+    .card-interactive[class*="white"]:hover,
+    .card-interactive[class*="gray-"]:hover {
+      border-color: hsl(210, 75%, var(--border-lightness));
+    }
+    
+    /* Accent colored cards */
+    .card-interactive[class*="accent"]:hover {
+      border-color: hsl(240, 65%, var(--border-lightness));
+    }
+
+    .dark .card-interactive:hover {
+      filter: brightness(1.05);
+    }
+  </style>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+      document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen font-sans">
+  <!-- Progress Bar -->
+  <div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar"></div>
+
+  <!-- Floating Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+    <nav class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">IT-Услуги для МСП</h1>
+        
+        <div class="flex items-center space-x-6">
+          <a href="#home" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Главная</a>
+          <a href="#administration" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Администрирование</a>
+          <a href="#marketing" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Маркетинг</a>
+          <a href="#projects" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Проекты</a>
+          <a href="#customers" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Клиенты</a>
+          <a href="#finance" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Финансы</a>
+          <a href="#knowledge" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Знания</a>
+          <a href="#conclusion" class="btn-interactive text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">Заключение</a>
+          
+          <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all">
+            <i data-lucide="sun" id="sunIcon" class="w-5 h-5"></i>
+            <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display:none;"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section id="home" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center space-y-6">
+          <h2 class="text-5xl font-bold text-primary-700 dark:text-primary-300">
+            Обязательные и рекомендательные задачи для ООО с ОКВЭД 62.01
+          </h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
+            Комплексный план действий для успешного оказания IT-услуг малым предприятиям и салонам без ограничений по нише
+          </p>
+          
+          <div class="grid md:grid-cols-3 gap-6 mt-12">
+            <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+              <div class="flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full mx-auto mb-4">
+                <i data-lucide="shield-check" class="w-8 h-8 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-2">Юридическая база</h3>
+              <p class="text-gray-700 dark:text-gray-300 text-sm">Соответствие законодательству РФ и внутренние регламенты</p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+              <div class="flex items-center justify-center w-16 h-16 bg-accent-100 dark:bg-accent-900/30 rounded-full mx-auto mb-4">
+                <i data-lucide="trending-up" class="w-8 h-8 text-accent-600 dark:text-accent-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-2">Стратегическое развитие</h3>
+              <p class="text-gray-700 dark:text-gray-300 text-sm">Устойчивый рост через системную работу с клиентами</p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+              <div class="flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full mx-auto mb-4">
+                <i data-lucide="users" class="w-8 h-8 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-2">Практическая применимость</h3>
+              <p class="text-gray-700 dark:text-gray-300 text-sm">Ориентация на нетехнических клиентов</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Administration Section -->
+    <section id="administration" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-primary-700 dark:text-primary-300 mb-4">00_АДМИНИСТРИРОВАНИЕ</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Внутреннее администрирование и организационная структура</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-start mb-12">
+          <div class="space-y-6">
+            <h3 class="text-2xl font-semibold text-primary-700 dark:text-primary-300" data-ref="https://documents1.worldbank.org/curated/en/163461468776093682/pdf/258930Russian01april020031.pdf|1">Обязательные задачи</h3>
+            
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                Важно: Все административные процессы должны соответствовать требованиям законодательства РФ
+              </p>
+            </div>
+
+            <p class="text-gray-700 dark:text-gray-300">
+              Внутренняя система управления должна обеспечивать эффективное взаимодействие между всеми подразделениями компании. Это особенно важно при работе с разными типами клиентов, включая нетехнические организации.
+            </p>
+
+            <p class="text-gray-700 dark:text-gray-300">
+              Разработка внутренних регламентов и процедур позволяет стандартизировать процессы и минимизировать ошибки при взаимодействии с клиентами.
+            </p>
+          </div>
+
+          <img
+            src="https://cdn.qwenlm.ai/fa5b323b-e347-468a-b341-53b2127f36e0/393ee060-baaa-4cec-a862-e152545bad5c/4857c65c-2432-4d5c-8108-e988d92df025.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiZmE1YjMyM2ItZTM0Ny00NjhhLWIzNDEtNTNiMjEyN2YzNmUwIiwicmVzb3VyY2VfaWQiOiIzOTNlZTA2MC1iYWFhLTRjZWMtYTg2Mi1lMTUyNTQ1YmFkNWMiLCJyZXNvdXJjZV9jaGF0X2lkIjpudWxsfQ.LsOExMZZUdEkB32UCkCFDsJvkLB4SJMYuK6XjTrwVlM"
+            alt="Концептуальная иллюстрация административной структуры IT-компании: центральный круг темно-синего цвета (#1a548a) с текстом 'Администрирование' белым шрифтом; от него расходятся четыре стрелки к меньшим кругам светло-синего цвета (#4da3d1) с надписями 'Маркетинг', 'Проекты', 'Клиенты', 'Финансы' черным шрифтом; фон нейтральный серо-голубой (#e8eff5); общая композиция представляет собой организационную структуру с четкими связями между блоками; стиль плоский, без градиентов или теней"
+            class="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
+          />
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="text-2xl font-semibold text-accent-700 dark:text-accent-300">Рекомендательные задачи</h3>
+          
+          <p class="text-gray-700 dark:text-gray-300">
+            Внедрение современных методов управления проектами и командной работы способствует повышению производительности и качества предоставляемых услуг.
+          </p>
+
+          <p class="text-gray-700 dark:text-gray-300">
+            Регулярный аудит внутренних процессов помогает выявлять слабые места и оптимизировать рабочие процедуры для лучшего обслуживания клиентов.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketing Section -->
+    <section id="marketing" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-accent-700 dark:text-accent-300 mb-4">01_МАРКЕТИНГ_И_ПРОДАЖИ</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Привлечение и удержание клиентов</p>
+        </div>
+
+        <div class="hs-accordion-group space-y-4">
+          <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+            <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-accent-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-marketing-obligatory">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                </div>
+                <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Обязательные задачи</span>
+              </div>
+              <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </button>
+            <div id="hs-collapse-marketing-obligatory" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-marketing-obligatory">
+              <div class="p-6 pt-0 space-y-4">
+                <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.academia.edu/42880021/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5_%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D0%BD%D1%86%D0%B8%D0%B8_%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B0|3">
+                  Создание присутствия на платформах отзывов таких как Яндекс, Google, Tripadvisor, 2ГИС является обязательным для привлечения клиентов и формирования репутации.
+                </p>
+                
+                <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+                  <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                    <i data-lucide="circle-check" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                    Ключевое требование: Публичные отзывы и рейтинги влияют на решение потенциальных клиентов
+                  </p>
+                </div>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Разработка позиционирования бренда на рынке IT-услуг для малого бизнеса и салонов, подчеркивающего понятность и доступность решений.
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Создание системы сбора и анализа обратной связи от клиентов для постоянного улучшения качества услуг.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+            <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-accent-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-marketing-recommended">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+                  <i data-lucide="megaphone" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+                </div>
+                <span class="font-semibold text-lg text-accent-700 dark:text-accent-300">Рекомендательные задачи</span>
+              </div>
+              <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </button>
+            <div id="hs-collapse-marketing-recommended" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-marketing-recommended">
+              <div class="p-6 pt-0 space-y-4">
+                <p class="text-gray-700 dark:text-gray-300" data-ref="https://sorokinkulinkovich.com/whitepapers/kak-sdelat-pravil-nyj-onbording-v-it-kompanii/|4">
+                  Разработка чек-листа процесса онбординга новых клиентов для структурированного подхода к первому взаимодействию.
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Создание контентной стратегии, направленной на просвещение нетехнических клиентов об IT-решениях и их преимуществах.
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Разработка программы лояльности и реферальной системы для удержания существующих клиентов и привлечения новых.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-primary-700 dark:text-primary-300 mb-4">02_ПРОЕКТЫ_РАЗРАБОТКА</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Процессы разработки и реализации IT-решений</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-start mb-12">
+          <img
+            src="https://cdn.qwenlm.ai/fa5b323b-e347-468a-b341-53b2127f36e0/393ee060-baaa-4cec-a862-e152545bad5c/051cfd43-9384-4898-9051-5c2f58651a4d.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiZmE1YjMyM2ItZTM0Ny00NjhhLWIzNDEtNTNiMjEyN2YzNmUwIiwicmVzb3VyY2VfaWQiOiIzOTNlZTA2MC1iYWFhLTRjZWMtYTg2Mi1lMTUyNTQ1YmFkNWMiLCJyZXNvdXJjZV9jaGF0X2lkIjpudWxsfQ.LsOExMZZUdEkB32UCkCFDsJvkLB4SJMYuK6XjTrwVlM"
+            alt="Иллюстрация процесса разработки IT-проектов для нетехнических клиентов: три вертикальные колонки равной ширины на светло-сером фоне (#f5f7fa); первая колонка темно-синего цвета (#1a548a) с белым текстом 'Анализ потребностей'; вторая колонка среднего синего цвета (#4da3d1) с черным текстом 'Разработка решения'; третья колонка фиолетового цвета (#7c3aed) с белым текстом 'Внедрение'; между колонками стрелки направления слева направо; в каждой колонке иконки: первая - документ с графиком, вторая - компьютер с кодом, третья - смартфон с галочкой; стиль минималистичный плоский дизайн без градиентов"
+            class="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
+          />
+
+          <div class="space-y-6">
+            <h3 class="text-2xl font-semibold text-primary-700 dark:text-primary-300">Обязательные задачи</h3>
+            
+            <p class="text-gray-700 dark:text-gray-300">
+              Разработка стандартов проектирования IT-решений, учитывающих специфику работы с нетехническими клиентами и простоту использования.
+            </p>
+
+            <p class="text-gray-700 dark:text-gray-300">
+              Создание системы контроля качества на всех этапах разработки для обеспечения надежности и безопасности решений.
+            </p>
+
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="shield-alert" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                Критически важно: Все решения должны соответствовать требованиям безопасности данных и защиты персональной информации
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="text-2xl font-semibold text-accent-700 dark:text-accent-300">Рекомендательные задачи</h3>
+          
+          <p class="text-gray-700 dark:text-gray-300">
+            Внедрение agile-методологий разработки для более гибкого взаимодействия с клиентами и быстрого реагирования на изменения требований.
+          </p>
+
+          <p class="text-gray-700 dark:text-gray-300">
+            Создание библиотеки типовых решений для различных категорий клиентов (салоны красоты, кафе, магазины и т.д.) для ускорения разработки и снижения стоимости.
+          </p>
+
+          <p class="text-gray-700 dark:text-gray-300">
+            Разработка системы автоматического тестирования и деплоя для повышения скорости доставки решений клиентам.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customers Section -->
+    <section id="customers" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-primary-700 dark:text-primary-300 mb-4">03_КЛИЕНТЫ_И_ПОДДЕРЖКА</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Обслуживание и поддержка клиентов</p>
+        </div>
+
+        <div class="hs-accordion-group space-y-4">
+          <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+            <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-customers-obligatory">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                  <i data-lucide="phone-call" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                </div>
+                <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Обязательные задачи</span>
+              </div>
+              <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </button>
+            <div id="hs-collapse-customers-obligatory" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-customers-obligatory">
+              <div class="p-6 pt-0 space-y-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Обеспечение круглосуточной технической поддержки для критических систем клиентов, особенно в индустриях с высокой нагрузкой.
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Разработка системы SLA (уровни обслуживания) с четкими показателями времени реакции и решения проблем для разных категорий клиентов.
+                </p>
+
+                <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+                  <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                    <i data-lucide="clock" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                    SLA должен быть согласован с каждым клиентом и содержать конкретные временные рамки
+                  </p>
+                </div>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Создание системы документирования всех обращений и решений для анализа и улучшения качества обслуживания.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+            <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-customers-recommended">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+                  <i data-lucide="smile" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+                </div>
+                <span class="font-semibold text-lg text-accent-700 dark:text-accent-300">Рекомендательные задачи</span>
+              </div>
+              <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </button>
+            <div id="hs-collapse-customers-recommended" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-customers-recommended">
+              <div class="p-6 pt-0 space-y-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Разработка системы обучения и консультаций для клиентов по использованию IT-решений, включая видеоруководства и вебинары.
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Создание программы регулярных проверок и аудита систем клиентов для предотвращения проблем и оптимизации производительности.
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300">
+                  Внедрение системы сбора удовлетворенности клиентов (NPS) для постоянного мониторинга качества обслуживания.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finance Section -->
+    <section id="finance" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-primary-700 dark:text-primary-300 mb-4">04_ФИНАНСЫ_И_УЧЕТ</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Финансовое планирование и учет</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-gray-800 rounded-xl shadow-md">
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="file-check" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300" data-ref="https://documents1.worldbank.org/curated/en/163461468776093682/pdf/258930Russian01april020031.pdf|1">Обязательные задачи</h3>
+            </div>
+            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+              <li class="flex items-start">
+                <i data-lucide="circle" class="w-4 h-4 mr-2 mt-1 text-primary-500 flex-shrink-0"></i>
+                <span>Ведение бухгалтерского учета в соответствии с законодательством РФ и применение соответствующих программ</span>
+              </li>
+              <li class="flex items-start">
+                <i data-lucide="circle" class="w-4 h-4 mr-2 mt-1 text-primary-500 flex-shrink-0"></i>
+                <span>Разработка системы бюджетирования и финансового планирования для устойчивого развития бизнеса</span>
+              </li>
+              <li class="flex items-start">
+                <i data-lucide="circle" class="w-4 h-4 mr-2 mt-1 text-primary-500 flex-shrink-0"></i>
+                <span>Обеспечение своевременной сдачи налоговой отчетности и соблюдение всех финансовых обязательств</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-gray-800 rounded-xl shadow-md">
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300">Рекомендательные задачи</h3>
+            </div>
+            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+              <li class="flex items-start">
+                <i data-lucide="circle" class="w-4 h-4 mr-2 mt-1 text-accent-500 flex-shrink-0"></i>
+                <span>Анализ финансовой эффективности проектов и клиентов для оптимизации портфеля услуг</span>
+              </li>
+              <li class="flex items-start">
+                <i data-lucide="circle" class="w-4 h-4 mr-2 mt-1 text-accent-500 flex-shrink-0"></i>
+                <span>Разработка системы ценообразования, учитывающей рыночные условия и стоимость привлечения клиентов</span>
+              </li>
+              <li class="flex items-start">
+                <i data-lucide="circle" class="w-4 h-4 mr-2 mt-1 text-accent-500 flex-shrink-0"></i>
+                <span>Создание резервного фонда для покрытия непредвиденных расходов и инвестиций в развитие</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pl-4 pr-3 py-3 border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-amber-900 dark:text-amber-100 leading-relaxed">
+            <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            Финансовая дисциплина критически важна для долгосрочной устойчивости IT-бизнеса, особенно при работе с малыми предприятиями
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Section -->
+    <section id="knowledge" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-accent-700 dark:text-accent-300 mb-4">05_ЗНАНИЯ_И_РЕГЛАМЕНТЫ</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Управление знаниями и внутренние регламенты</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <div class="space-y-6">
+            <h3 class="text-2xl font-semibold text-accent-700 dark:text-accent-300" data-ref="https://unesdoc.unesco.org/ark:/48223/pf0000210848_rus|2">Обязательные задачи</h3>
+            
+            <p class="text-gray-700 dark:text-gray-300">
+              Разработка системы управления знаниями, позволяющей эффективно использовать опыт сотрудников и сохранять информацию о проектах.
+            </p>
+
+            <p class="text-gray-700 dark:text-gray-300">
+              Создание внутренних регламентов и стандартов работы, обеспечивающих единый подход ко всем аспектам деятельности компании.
+            </p>
+
+            <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+                <i data-lucide="book-open" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                Важно: Все регламенты должны быть актуализированы в соответствии с изменениями законодательства и технологий
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <h3 class="text-2xl font-semibold text-primary-700 dark:text-primary-300">Рекомендательные задачи</h3>
+            
+            <p class="text-gray-700 dark:text-gray-300">
+              Внедрение системы непрерывного обучения сотрудников для поддержания актуальности знаний в быстро меняющейся IT-сфере.
+            </p>
+
+            <p class="text-gray-700 dark:text-gray-300">
+              Создание базы знаний для клиентов, содержащей инструкции, FAQ и полезные материалы по использованию IT-решений.
+            </p>
+
+            <p class="text-gray-700 dark:text-gray-300">
+              Разработка системы внутренней экспертизы и обмена опытом между сотрудниками для повышения общего уровня компетенций.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-primary-700 dark:text-primary-300 mb-4">Заключение</h2>
+          <p class="text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">Комплексный подход к развитию IT-бизнеса</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-gray-800 rounded-xl shadow-md">
+            <div class="flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full mx-auto mb-4">
+              <i data-lucide="layers" class="w-8 h-8 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-2 text-center">Интеграция блоков</h3>
+            <p class="text-gray-700 dark:text-gray-300 text-sm text-center">
+              Все шесть функциональных блоков должны работать как единая система для максимальной эффективности
+            </p>
+          </div>
+
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-gray-800 rounded-xl shadow-md">
+            <div class="flex items-center justify-center w-16 h-16 bg-accent-100 dark:bg-accent-900/30 rounded-full mx-auto mb-4">
+              <i data-lucide="target" class="w-8 h-8 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-2 text-center">Фокус на клиента</h3>
+            <p class="text-gray-700 dark:text-gray-300 text-sm text-center">
+              Приоритетное внимание к потребностям нетехнических клиентов обеспечивает конкурентное преимущество
+            </p>
+          </div>
+
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-gray-800 rounded-xl shadow-md">
+            <div class="flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full mx-auto mb-4">
+              <i data-lucide="refresh-cw" class="w-8 h-8 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-2 text-center">Постоянное развитие</h3>
+            <p class="text-gray-700 dark:text-gray-300 text-sm text-center">
+              Регулярный аудит и оптимизация всех процессов обеспечивает устойчивый рост бизнеса
+            </p>
+          </div>
+        </div>
+
+        <div class="card-interactive p-8 bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-800 dark:to-gray-800 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-semibold text-primary-700 dark:text-primary-300 mb-6 text-center">Ключевые выводы</h3>
+          <div class="space-y-4 text-gray-700 dark:text-gray-300">
+            <p class="leading-relaxed">
+              Успешное развитие ООО с ОКВЭД 62.01 требует комплексного подхода, объединяющего юридические требования, стратегическое планирование и практическую применимость решений. Особое внимание следует уделить работе с нетехническими клиентами, для которых важна простота, понятность и надежность IT-решений.
+            </p>
+            <p class="leading-relaxed">
+              Систематическое внедрение обязательных и рекомендательных задач во всех шести функциональных блоках создает прочный фундамент для устойчивого роста бизнеса и долгосрочных отношений с клиентами.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12 border-t border-primary-700 dark:border-gray-800">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold text-primary-300 dark:text-primary-400 mb-4">О проекте</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Комплексный план действий для успешного оказания IT-услуг малым предприятиям и салонам без ограничений по нише
+          </p>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold text-primary-300 dark:text-primary-400 mb-4">Функциональные блоки</h3>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li>• Администрирование</li>
+            <li>• Маркетинг и продажи</li>
+            <li>• Проекты разработка</li>
+            <li>• Клиенты и поддержка</li>
+            <li>• Финансы и учет</li>
+            <li>• Знания и регламенты</li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold text-primary-300 dark:text-primary-400 mb-4">Цель</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Создание устойчивого IT-бизнеса, ориентированного на потребности малого бизнеса и салонов
+          </p>
+        </div>
+      </div>
+      
+      <div class="border-t border-primary-700 dark:border-gray-800 mt-8 pt-8 text-center">
+        <p class="text-sm text-gray-500">
+          © 2024 IT-Услуги для МСП. Образовательный материал для бизнес-планирования.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Citation System Script -->
+  <script>
+    function initCitationSystem() {
+      let i = 1, map = new Map();
+      document.querySelectorAll('[data-ref]').forEach(el => {
+        if (el.dataset.citationProcessed) return;
+        const raw = (el.getAttribute('data-ref')||'').trim();
+        if (!raw) return;
+
+        const parts = raw.split('|');
+        const url = parts[0].trim();
+        const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+
+        if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+
+        const btn = document.createElement('sup'); btn.textContent = String(idx);
+        Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+        btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+        btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+        btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+
+        el.appendChild(btn); el.dataset.citationProcessed = 'true';
+      });
+    }
+  </script>
+
+  <!-- Initialize Libraries -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Initialize Preline components
+      setTimeout(() => {
+        window.HSStaticMethods.autoInit();
+      }, 100);
+
+      // Initialize citation system
+      initCitationSystem();
+
+      // Progress bar functionality
+      const progressBar = document.getElementById('progressBar');
+      
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        
+        progressBar.style.width = scrollPercent + '%';
+      });
+
+      // Update progress bar on page load
+      window.dispatchEvent(new Event('scroll'));
+    });
+  </script>
+</body>
+</html>
+
